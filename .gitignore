@@ -1,0 +1,20 @@
+# Ignore everything by default
+*
+
+# Allow the .gitignore itself
+!.gitignore
+
+# Keep the assets directory and its contents
+!/assets/
+!/assets/**
+
+# Keep these top-level files
+!/bambuser-one-to-many.js
+!/countdown.js
+!/index*
+!/package*
+!/yarn.lock
+!/README*
+
+# (Optional) keep Git metadata
+!/.git/
