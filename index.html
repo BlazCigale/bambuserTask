@@ -36,6 +36,19 @@
   <script type="text/javascript" src="./countdown.js"></script>
   <script type="text/javascript" src="./bambuser-one-to-many.js"></script>
   <script>
+    // Set test target to now + 1 minute for easy testing
+    (function setTestTarget() {
+      const el = document.querySelector('.countdown');
+      const t = new Date(Date.now() + 60 * 1000);
+      const day = t.getDate();
+      const month = t.getMonth() + 1;
+      const year = t.getFullYear();
+      const hours = t.getHours().toString().padStart(2, '0');
+      const minutes = t.getMinutes().toString().padStart(2, '0');
+      el.setAttribute('data-date', `${day}-${month}-${year}`);
+      el.setAttribute('data-time', `${hours}:${minutes}`);
+    })();
+
     // Init Countdown
     countdown({
       target: ".countdown",
@@ -48,6 +61,7 @@
         select(".countdown").style.display = "none";
         select(".cta").style.display = "flex";
         select(".wrapper>h1").classList.add("live");
+        select(".wrapper>h1").textContent = 'We Are Live!';
       },
     });
   </script>
