@@ -22,14 +22,29 @@ const countdown = function(config) {
   select(config.target+' .min .label').innerHTML = config.minLabel;
   select(config.target+' .sec .label').innerHTML = config.secLabel;
 
-  const updateTime = () => {
-    console.log('updateTime')
+  let finished = false;
 
+  const updateTime = () => {
     // Get todays date and time
     const now = new Date().getTime();
 
-    // Find the distance between now an the count down date
+    // Find the distance between now and the count down date
     const distance = countDownDate - now;
+
+    // If we've passed the target time, show zeros and invoke the callback once
+    if (distance <= 0) {
+      select(config.target+' .day .num').innerHTML = addZero(0);
+      select(config.target+' .hour .num').innerHTML = addZero(0);
+      select(config.target+' .min .num').innerHTML = addZero(0);
+      select(config.target+' .sec .num').innerHTML = addZero(0);
+
+      if (!finished) {
+        finished = true;
+        config.callback();
+      }
+
+      return; // stop the loop
+    }
 
     // Time calculations for days, hours, minutes and seconds
     const days = Math.floor(distance / (1000 * 60 * 60 * 24));
@@ -37,17 +52,11 @@ const countdown = function(config) {
     const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    
     select(config.target+' .day .num').innerHTML = addZero(days);
     select(config.target+' .hour .num').innerHTML = addZero(hours);
     select(config.target+' .min .num').innerHTML = addZero(minutes);
     select(config.target+' .sec .num').innerHTML = addZero(seconds);
-    
-    // If the count down gets to zero
-    if (distance == 0) {
-      config.callback();
-    }
-    
+
     requestAnimationFrame(updateTime);
   }
 
